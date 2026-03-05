@@ -1,0 +1,71 @@
+Folder PATH listing for volume Windows
+Volume serial number is 7AA0-38C7
+C:.
+¦   .env
+¦   .gitignore
+¦   app.py
+¦   firebase-auth.json
+¦   firebase_config.py
+¦   firestore_rules_example.txt
+¦   portfolio.csv
+¦   portfolio_allocation.csv
+¦   project_structure.txt
+¦   README.md
+¦   requirements.txt
+¦   structure.txt
+¦   
++---app
++---routes
+¦   ¦   auth_routes.py
+¦   ¦   dashboard_routes.py
+¦   ¦   market_routes.py
+¦   ¦   
+¦   +---__pycache__
+¦           auth_routes.cpython-312.pyc
+¦           dashboard_routes.cpython-312.pyc
+¦           market_routes.cpython-312.pyc
+¦           
++---services
+¦   ¦   chatbot.py
+¦   ¦   kmeans.py
+¦   ¦   market_data.py
+¦   ¦   portfolio_allocation.csv
+¦   ¦   
+¦   +---__pycache__
+¦           kmeans.cpython-312.pyc
+¦           market_data.cpython-312.pyc
+¦           
++---static
+¦   ¦   firebase-config.js
+¦   ¦   index.js
+¦   ¦   login-auth.js
+¦   ¦   portfolio_pie.png
+¦   ¦   robot.png
+¦   ¦   scripts.js
+¦   ¦   styles.css
+¦   ¦   
+¦   +---images
+¦           default_logo.png
+¦           google-icon.png
+¦           SOL-LOGO.png
+¦           
++---templates
+¦       choose_tickers.html
+¦       dashboard.html
+¦       footer.html
+¦       forgot_password.html
+¦       home.html
+¦       login.html
+¦       navbar_private.html
+¦       navbar_public.html
+¦       optimizer.html
+¦       portfolio.html
+¦       privacy.html
+¦       risk_preference.html
+¦       set_value.html
+¦       signup.html
+¦       terms.html
+¦       
++---__pycache__
+        app.cpython-312.pyc
+        

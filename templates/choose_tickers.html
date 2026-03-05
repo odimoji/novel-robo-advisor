@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Select Stocks</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+
+<body data-page="stocks">
+  {% include 'navbar_private.html' %}
+
+  <div class="stock-selection-page">
+
+    <!-- Left: Chatbot -->
+    <div class="robo-chat">
+      <div id="chatbot">
+        <img src="{{ url_for('static', filename='robot.png') }}" alt="Robo-Advisor" id="robot-icon" />
+        <div id="chat-container">
+          <div id="chatbox">
+            <div class="bot-text">
+              🤖 Hello! I'm your robo-advisor. Ask me anything about the different stock tiers or how to invest!
+            </div>
+          </div>
+            <div id="input-container">
+              <input type="text" id="user-input" placeholder="Type your message..." />
+              <button id="send-btn">Send</button>
+            </div>
+           
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Ticker Selection -->
+    <main class="tier-selection-container">
+      <h1 class="mb-4">📊 Select the Assets You Want to Invest In</h1>
+
+      {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+
+        <!--Optimized Stocks Option -->
+          <div class="tier-row" id="predefined">
+            <div class="stock-tier optimized-tier">
+              <h4>Robo-Advisor Recommendation</h4>
+              <div class="tier-checks">
+                <label class="checkbox-label">
+                  <input type="checkbox" class="form-check-input" id="autoSelectOptimized" name="autoSelectOptimized">
+                  Low-cost ETFs & Mutual Funds
+                </label>
+              </div>
+            </div>
+          </div>
+
+        
+        <!-- First two tiers in row -->
+        <div class="tier-row">
+          {% for tier in ['Tier 1: Blue-Chip Stocks', 'Tier 2: Growth/Tech Stocks'] %}
+          <div class="stock-tier">
+            <h4>{{ tier }}</h4>
+            <div class="tier-checks">
+              {% for ticker in tiered_tickers[tier] %}
+              <label class="checkbox-label">
+                <input type="checkbox" name="tickers" value="{{ ticker }}">
+                {{ ticker }} – {{ tiered_tickers[tier][ticker] }}
+
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Centered third tier below -->
+        <div class="tier-row center-tier">
+          <div class="stock-tier wide">
+            <h4>Tier 3: ETFs & Diversifiers</h4>
+            <div class="tier-checks">
+              {% for ticker in tiered_tickers['Tier 3: ETFs & Diversifiers'] %}
+              <label class="checkbox-label">
+                <input type="checkbox" name="tickers" value="{{ ticker }}">
+                {{ ticker }} – {{ tiered_tickers['Tier 3: ETFs & Diversifiers'][ticker] }}
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+
+        <button type="submit" class="btn btn-primary mt-4">Submit</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='scripts.js') }}" type="module"></script>
+</body>
+</html>

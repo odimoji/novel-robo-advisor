@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Optimized Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+
+{% include 'navbar_private.html' %}
+
+<body data-page="portfolio">
+  <div class="robo-page">
+
+    <!-- 👈 Left: Chatbot -->
+    <div class="robo-chat">
+      <div id="chatbot">
+        <img src="{{ url_for('static', filename='robot.png') }}" alt="Robo-Advisor" id="robot-icon" />
+        <div id="chat-container">
+            <div id="chatbox">
+                <div class="bot-text">
+                    🤖 Hello! I'm your robo-advisor. Ask me about this portfolio, risk, diversification, or investing strategy!
+                  </div>
+                  <div id="input-container">
+                    <input type="text" id="user-input" placeholder="Type your message..." />
+                    <button id="send-btn">Send</button>
+                  </div>
+            </div>
+        </div>
+      </div>
+      <div class="card shadow p-3 rounded mt-4" style="background-color: white; max-width: 450px;">
+        <h5 class="mb-3">📋Transparency & Self-Assessment</h5>
+      
+        <h6 class="text-muted">📘 What the system did</h6>
+        <ul class="mb-3">
+          {% for item in fiduciary_self.explanation %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      
+        <h6 class="text-muted">🧪 Self-Assessment of Fiduciary Standards</h6>
+        <ul>
+          {% for item in fiduciary_self.assessment %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      
+    </div>
+
+    <!-- 👉 Right: Portfolio Content -->
+    <div class="robo-content">
+
+      <h2 class="text-center">📈 Optimized Portfolio</h2>
+
+      {% if portfolio %}
+        <table class="table table-striped mt-4">
+          <thead class="table-dark">
+            <tr>
+              <th>Company Name</th>
+              <th>Ticker</th>
+              <th>Shares Allocated</th>
+              <th>Latest Price ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for stock in portfolio %}
+              <tr>
+                <td>{{ stock['Company Name'] }}</td>
+                <td>{{ stock['Ticker'] }}</td>
+                <td>{{ stock['Shares'] }}</td>
+                <td>${{ stock['Latest Price ($)'] | round(2) }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="alert alert-info text-center mt-3">
+          💰 Remaining Funds: <strong>${{ leftover | default(0) | round(2) }}</strong>
+        </div>
+        <div class="portfolio-stats-row">
+            <div class="pie-chart-box">
+                <h5>📊 Portfolio Allocation</h5>
+                <div class="pie-chart">
+                  <img src="{{ url_for('static', filename='portfolio_pie.png') }}" alt="Portfolio Pie Chart" class="img-fluid rounded shadow" />
+                </div>
+              </div>
+              
+            <div class="risk-metrics">
+              <h5>📉 Risk Metrics</h5>
+              <ul>
+                <li>VaR (95%): {{ risk_metrics['var ($)'] }}%</li>
+                <li>CVaR (95%): {{ risk_metrics['cvar ($)'] }}%</li>
+                <li>Worst Daily Return: {{ risk_metrics['worst ($)'] }}%</li>
+                <li>Best Daily Return: {{ risk_metrics['best ($)'] }}%</li>
+              </ul>       
+            </div>
+          </div>
+      {% else %}
+        <p class="text-center text-danger mt-4">⚠️ No portfolio data available.</p>
+      {% endif %}
+
+
+      <form method="POST">
+  <div class="d-flex justify-content-center gap-3 mt-4">
+    <button type="submit" name="save" value="true" class="btn btn-success">
+      ✅ Accept Portfolio
+    </button>
+    <a href="{{ url_for('market.choose_tickers') }}" class="btn btn-danger">
+      ❌ Delete and Go Back
+    </a>
+  </div>
+</form>
+      
+      <div class="text-center mt-4">
+        <a href="{{ url_for('market.choose_tickers') }}" class="btn btn-secondary">🔙 Back</a>
+      </div>
+
+    </div> <!-- End of robo-content -->
+
+  </div> <!-- End of robo-page -->
+
+  <!-- Chatbot scripts -->
+  <script src="{{ url_for('static', filename='scripts.js') }}" type="module"></script>
+</body>
+</html>

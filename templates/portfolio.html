@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Saved Portfolios</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body data-page="overview">
+  {% include 'navbar_private.html' %}
+
+  <div class="robo-page">
+    <!-- 👈 Chatbot Section -->
+    <div class="robo-chat">
+      <div id="chatbot">
+        <img src="{{ url_for('static', filename='robot.png') }}" alt="Robo-Advisor" id="robot-icon">
+        <div id="chat-container">
+          <div class="chatbox">
+            <div class="bot-text">
+              🤖 Welcome to your Portfolio Overview. Ask me about past portfolio performance, what each entry means, or rebalancing options.
+            </div>
+            <div id="input-container">
+              <input type="text" id="user-input" placeholder="Ask me something...">
+              <button id="send-btn">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 👉 Portfolios Display -->
+    <div class="robo-content">
+      <div class="container mt-4">
+        <h2 class="mb-4">📂 Your Saved Portfolios</h2>
+
+        {% if portfolios %}
+        <div class="portfolio-list">
+          {% for portfolio in portfolios %}
+            <div class="portfolio-card">
+              <div class="portfolio-header">
+                <span class="portfolio-date">📅 {{ portfolio.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+                <span class="portfolio-risk">⚖️ Risk Level: {{ portfolio.risk_level|capitalize }}</span>
+              </div>
+              <div class="portfolio-body">
+                <p class="portfolio-amount">💸 £{{ portfolio.investment }}</p>
+                <form action="{{ url_for('market.view_portfolio', portfolio_id=portfolio.id) }}" method="POST">
+                  <button class="view-button" type="submit">View Portfolio</button>
+                </form>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        {% else %}
+          <p class="text-muted">You haven't saved any portfolios yet.</p>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='scripts.js') }}" type="module"></script>
+</body>
+</html>

@@ -6,6 +6,12 @@ from firebase_admin import credentials, firestore, auth
 from datetime import timedelta
 import os
 from dotenv import load_dotenv
+from routes.market_routes import market_bp
+from services.chatbot import chatbot_bp
+from firebase_config import db
+
+
+
 
 load_dotenv()
 
@@ -20,12 +26,10 @@ app.config['SESSION_COOKIE_HTTPONLY'] = True  # Prevent JavaScript access to coo
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=1)  # Adjust session expiration as needed
 app.config['SESSION_REFRESH_EACH_REQUEST'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'  # Can be 'Strict', 'Lax', or 'None'
+app.register_blueprint(market_bp, url_prefix='/market')
+app.register_blueprint(chatbot_bp)
 
 
-# Firebase Admin SDK setup
-cred = credentials.Certificate("firebase-auth.json")
-firebase_admin.initialize_app(cred)
-db = firestore.client()
 
 
 
@@ -52,15 +56,31 @@ def authorize():
     if not token or not token.startswith('Bearer '):
         return "Unauthorized", 401
 
-    token = token[7:]  # Strip off 'Bearer ' to get the actual token
+    token = token[7:]  # Strips off 'Bearer ' to get the actual token
 
     try:
-        decoded_token = auth.verify_id_token(token) # Validate token here
-        session['user'] = decoded_token # Add user to session
+        decoded_token = auth.verify_id_token(token) # Validates token here
+        session['user'] = decoded_token
+        session['user_id'] = decoded_token.get('uid')  # this sets user_id for portfolio saving
         return redirect(url_for('dashboard'))
     
     except:
         return "Unauthorized", 401
+
+
+@app.route('/chat', methods=['POST'])
+def chat():
+    data = request.get_json()
+    user_message = data.get('message', '')
+
+    if not user_message:
+        return jsonify({'response': "Please provide a message."}), 400
+
+    try:
+        bot_response = my_chatbot(user_message)
+        return jsonify({'response': bot_response})
+    except Exception as e:
+        return jsonify({'response': f"Error: {str(e)}"}), 500
 
 
 #####################
@@ -116,7 +136,6 @@ def logout():
 def dashboard():
 
     return render_template('dashboard.html')
-
 
 
 

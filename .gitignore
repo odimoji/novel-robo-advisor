@@ -1,3 +1,9 @@
 firebase-auth.json
 .env
+__pycache__/
+*.pyc
+.vscode/
+portfolio.csv
+portfolio_allocation.csv
+*.log
 

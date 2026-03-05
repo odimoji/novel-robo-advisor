@@ -39,3 +39,43 @@ dropBtn.addEventListener('click', function() {
 }
 
 
+document.addEventListener("DOMContentLoaded", function () {
+    const chatbox = document.getElementById("chatbox");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    // Function to add message to chat
+    function addMessage(text, sender) {
+        const messageDiv = document.createElement("div");
+        messageDiv.classList.add(sender === "user" ? "user-text" : "bot-text");
+        messageDiv.textContent = text;
+        chatbox.appendChild(messageDiv);
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    // Handle user input
+    sendBtn.addEventListener("click", async function () {
+        const userText = userInput.value.trim();
+        if (userText === "") return;
+
+        addMessage(userText, "user");
+        userInput.value = "";
+
+        try {
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: userText })
+            });
+
+            const data = await response.json();
+            addMessage(data.response, "bot");
+        } catch (error) {
+            addMessage("⚠️ Sorry, there was an error contacting the server.", "bot");
+            console.error("Error:", error);
+        }
+    });
+});
+
+
+

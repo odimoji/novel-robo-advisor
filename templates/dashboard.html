@@ -1,36 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" >
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <title>Robo-Advisor</title>
+</head>
 
-  <title>Flask Template</title>
+<body data-page="home">
 
+  {% include 'navbar_private.html' %}
 
-  </head>
+  <main>
+    <div class="hero-container">
+      
+      <!-- Text Section -->
+      <div class="hero-text">
+        <h1 class="headline">Smarter Investing. Human-Like Insight.</h1>
+        <p class="subtext">
+          This AI-powered robo-advisor combines advanced portfolio optimization with real-time risk profiling and transparent, conversational support.
+          Build wealth with smarter tools — all in one personalized platform.
+        </p>
+      </div>
+  
+      <!-- Chatbot Section -->
+      <div class="hero-chatbot">
+        <img src="{{ url_for('static', filename='robot.png') }}" alt="Robo-Advisor" id="robot-icon">
+        <div id="chat-container">
+          <div id="chatbox">
+            <div class="bot-text">👋 Hello! I'm your Robo-Advisor. How can I help?</div>
+          </div>
+          <div id="input-container">
+            <input type="text" id="user-input" placeholder="Type your message..." />
+            <button id="send-btn">Send</button>
+          </div>
+        </div>
+      </div>
+  
+    </div>
+    <!-- Services Section-->
+    <div class="services">
+      <h1> See what the hype is about! </h1>
+      <div class="services__container">
+          <div class="services__card">
+              <h2>Experience Bliss</h2>
+              <p>AI powered Technology</p>
+              <button>Get started</button>
+          </div>
+          <div class="services__card">
+              <h2>Are you ready?</h2>
+              <p>Take the leap</p>
+              <button>Get started</button>
+          </div>
+      </div>
+  </div>
 
-  <body>
+  <!--Footer section-->
+<footer>
+  <div class="footer__container">
+      <div class="footer__links">
+          <div class="footer__link--wrapper">
+              <div class="footer__link--items">
+                  <h2>About us</h2>
+                  <a href="">How it works</a>
+                  <a href="">Testimonials</a>
+                  <a href="">Careers</a>
+                  <a href="">Investments</a>
+                  <a href="">Terms of Service</a>
+              </div>
+              <div class="footer__link--items">
+                  <h2>Contact Us</h2>
+                  <a href="">Call us</a>
+                  <a href="">Support</a>
+                  <a href="">Sponsorships</a>
+              </div>
+          </div>
+          <div class="footer__link--wrapper">
+              <div class="footer__link--items">
+                  <h2>Videos</h2>
+                  <a href="">Submit Video</a>
+                  <a href="">Youtube</a>
+                  <a href="">Ambassador/Influencer</a>
+              </div>
+              <div class="footer__link--items">
+                  <h2>Social Media</h2>
+                  <a href="">Instagram</a>
+                  <a href="">Youtube</a>
+                  <a href="">Threads</a>
+              </div>
+          </div>
+      </div>
+      <div class="social__media">
+          <div class="social__media--wrap">
+              <div class="footer__logo">
+                  <a href="/" id="footer__logo"><i class="fas fa-gem"></i>SOL</a>
+              </div>
+              <p class="website__rights"> © NEXT 2020. All rights reserved</p>
+              <div class="social__icons">
+                  <a href="/" class="social__icon--link" target="_blank">
+                      <i class="fab fa-facebook"></i>
+                  </a>
+                  <a href="/" class="social__icon--link" target="_blank">
+                      <i class="fab fa-instagram"></i>
+                  </a>
+                  <a href="/" class="social__icon--link" target="_blank">
+                      <i class="fab fa-twitter"></i>
+                  </a>
+              </div>
 
-    {% include 'navbar_private.html' %}
+          </div>
+      </div>
+  </div>
 
-    <main>
-
-      <h1>Dashboard (Protected Page)</h1>
-
-      <p>This is a protected page that requires authenication to view.</p> 
-
-      <p>Use this template to create and customize more protected pages for your app.</p>
-
-    </main>
-
-    <script src="{{ url_for('static', filename='login-auth.js') }}" type="module"></script>
-    <script src="{{ url_for('static', filename='scripts.js') }}" type="module"></script>
-
-  </body>
+</footer>
+  
+    <p style="text-align: center; margin-top: 50px;">More details about portfolio optimization...</p>
+  </main>
   
 
+  <script src="{{ url_for('static', filename='login-auth.js') }}" type="module"></script>
+  <script src="{{ url_for('static', filename='scripts.js') }}" type="module"></script>
+
+</body>
 </html>

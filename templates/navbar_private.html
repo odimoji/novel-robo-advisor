@@ -1,12 +1,12 @@
 <div class="navbar">
-    <img class="logo-img" src="{{ url_for('static', filename='images/default_logo.png') }}" />
+    <img class="logo-img" src="{{ url_for('static', filename='images/SOL-LOGO.png') }}" />
     <span class="hamburger">&#9776;</span> <!-- Hamburger Icon -->
     <div class="navbar-right" id="navbarRight">
         <span class="closebtn">&times;</span>
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('dashboard') }}">Home</a>
         <!-- Dropdown for News -->
-        <a href="#contact">News</a>
-        <a href="/login">Actions</a>
+        <a href="{{ url_for('market.risk_preference') }}">Optimizer</a>
+        <a href="{{ url_for('market.portfolio') }}">Portfolios</a>
         <div class="dropdown">
             <a class="dropbtn" id="dropBtn">Account</a>
             <div class="dropdown-content">

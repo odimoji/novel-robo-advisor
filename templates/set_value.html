@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Stocks</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+
+  <body data-page="amount">
+    {% include 'navbar_private.html' %}
+
+    <div class="robo-page">
+      <!-- 👈 Left: Chatbot -->
+      <div class="robo-chat">
+        <div id="chatbot">
+          <img src="{{ url_for('static', filename='robot.png') }}" alt="Robo-Advisor" id="robot-icon" />
+          <div id="chat-container">
+            <div id="chatbox">
+              <div class="bot-text">
+                🤖 Hi! I'm your robo-advisor. Let me know if you need help understanding how much to invest or how it impacts your portfolio.
+              </div>
+            </div>
+            <div id="input-container">
+              <input type="text" id="user-input" placeholder="Type your message..." />
+              <button id="send-btn">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 👉 Right: Form Content -->
+      <div class="robo-content">
+        <main>
+          <h1>💸 Set Your Investment Amount</h1>
+          <p>Enter the amount you want to invest in your portfolio:</p>
+
+          <form action="{{ url_for('market.set_value') }}" method="POST">
+            <label for="investment">Investment Amount (£):</label>
+            <input type="number" id="investment" name="investment" required />
+            <button type="submit">Submit</button>
+          </form>
+        </main>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='login-auth.js') }}" type="module"></script>
+    <script src="{{ url_for('static', filename='scripts.js') }}" type="module"></script>
+  </body>
+</html>
